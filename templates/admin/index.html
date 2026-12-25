@@ -1,0 +1,42 @@
+
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<div id="content-main">
+
+    <div style="
+        background: linear-gradient(120deg, #172033, #315b78);
+        padding: 30px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        color: white;
+    ">
+
+        <h2 style="color: white; margin: 0 0 12px;">
+            CrossFit Park Hill
+        </h2>
+
+        <p style="color: #dbeafe; margin-bottom: 20px;">
+            Welcome to CPH Gym Management System
+        </p>
+
+        <a href="{% url 'admin_dashboard' %}"
+           style="
+               display: inline-block;
+               background: #f59e0b;
+               color: #172033;
+               padding: 13px 24px;
+               border-radius: 8px;
+               text-decoration: none;
+               font-weight: bold;
+           ">
+            Open CPH Admin Dashboard →
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

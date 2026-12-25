@@ -1,0 +1,127 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Register | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+
+<section class="register-section">
+
+    <div class="register-container">
+
+        <div class="register-card">
+
+            <div class="register-header">
+
+                <div class="register-logo">CPH</div>
+
+                <h2>JOIN OUR FITNESS COMMUNITY</h2>
+
+                <p>Create your CrossFit Park Hill member account</p>
+
+            </div>
+
+            <div class="register-body">
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-success">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+
+                        <div class="register-field">
+
+                            <label for="{{ field.id_for_label }}">
+                                {% if field.name == 'username' %}
+                                    Username
+                                {% elif field.name == 'password1' %}
+                                    Password
+                                {% elif field.name == 'password2' %}
+                                    Confirm Password
+                                {% else %}
+                                    {{ field.label }}
+                                {% endif %}
+                            </label>
+
+                            <div class="password-wrapper">
+
+                                {{ field }}
+
+                                {% if 'password' in field.name %}
+                                    <button type="button"
+                                            class="password-toggle"
+                                            onclick="toggleRegisterPassword('{{ field.id_for_label }}', this)">
+                                        Show
+                                    </button>
+                                {% endif %}
+
+                            </div>
+
+                            {% if field.help_text %}
+                                <div class="field-help">
+                                    {{ field.help_text|safe }}
+                                </div>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="field-error">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+
+                        </div>
+
+                    {% endfor %}
+
+                    <button type="submit" class="register-button">
+                        CREATE ACCOUNT
+                    </button>
+
+                </form>
+
+                <div class="register-login">
+                    Already have an account?
+                    <a href="{% url 'login' %}">Login here</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleRegisterPassword(fieldId, button) {
+
+    const field = document.getElementById(fieldId);
+
+    if (field.type === "password") {
+        field.type = "text";
+        button.textContent = "Hide";
+    } else {
+        field.type = "password";
+        button.textContent = "Show";
+    }
+
+}
+</script>
+{% endblock %}

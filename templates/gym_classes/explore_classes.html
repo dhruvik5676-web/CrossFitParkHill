@@ -1,0 +1,99 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Explore Classes | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="fw-bold mb-2">Explore Gym Classes</h2>
+
+    <p class="text-muted mb-4">
+        Discover fitness classes and request your preferred session.
+    </p>
+
+    <div class="row g-4">
+
+        {% for gym_class in classes %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card h-100 shadow-sm border-0">
+
+                <div class="card-body">
+
+                    <h5 class="fw-bold">
+                        {{ gym_class.name }}
+                    </h5>
+
+                    <p class="text-muted">
+                        {{ gym_class.description }}
+                    </p>
+
+                    <hr>
+
+                    <p>
+                        <strong>Trainer:</strong>
+                        {% if gym_class.trainer %}
+                            {{ gym_class.trainer.name }}
+                        {% else %}
+                            {{ gym_class.trainer_name|default:"Not assigned" }}
+                        {% endif %}
+                    </p>
+
+                    <p>
+                        <strong>Level:</strong>
+                        {{ gym_class.level }}
+                    </p>
+
+                    <p>
+                        <strong>Duration:</strong>
+                        {{ gym_class.duration_minutes }} minutes
+                    </p>
+
+                    <p>
+                        <strong>Capacity:</strong>
+                        {{ gym_class.capacity }}
+                    </p>
+
+                    <p>
+                        <strong>Schedule:</strong>
+                        {{ gym_class.schedule|date:"d M Y, h:i A" }}
+                    </p>
+
+                    <hr>
+
+                    <form method="POST"
+                          action="{% url 'request_booking' gym_class.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit"
+                                class="btn btn-danger w-100">
+                            Request Booking
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+            <div class="alert alert-info">
+                No active gym classes are available right now.
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

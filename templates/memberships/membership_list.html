@@ -1,0 +1,85 @@
+```html
+{% extends 'base.html' %}
+
+{% block title %}Membership Plans | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Choose Your Membership</h1>
+        <p class="text-muted">
+            Select the perfect fitness plan for your goals.
+        </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+        {% for plan in plans %}
+
+        <div class="col-lg-4 col-md-6">
+
+            <div class="card h-100 shadow border-0 text-center">
+
+                <div class="card-body p-4">
+
+                    <h3 class="fw-bold text-danger">
+                        {{ plan.name }}
+                    </h3>
+
+                    <h2 class="display-5 fw-bold my-3">
+                        ₹{{ plan.price }}
+                    </h2>
+
+                    <p class="text-muted">
+                        {{ plan.duration_days }} Days
+                    </p>
+
+                    <hr>
+
+                    <p>{{ plan.description }}</p>
+
+                    {% if user.is_authenticated %}
+
+                        <form method="POST"
+                              action="{% url 'subscribe_membership' plan.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-lg w-100 mt-3">
+                                Join Now
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <a href="{% url 'login' %}"
+                           class="btn btn-danger btn-lg w-100 mt-3">
+                            Login to Join
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12 text-center">
+            <h4>No membership plans available.</h4>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
+```

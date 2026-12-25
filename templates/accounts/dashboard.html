@@ -1,0 +1,724 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Member Dashboard | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* MAIN DASHBOARD */
+.dashboard-wrapper {
+    background: #f5f6f8;
+    min-height: 100vh;
+    padding: 35px 0 60px;
+}
+
+/* WELCOME SECTION */
+.welcome-section {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #111111, #292929, #a80000);
+    border-radius: 22px;
+    padding: 45px;
+    color: white;
+    margin-bottom: 35px;
+}
+
+.welcome-section::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    right: -70px;
+    top: -90px;
+    border: 35px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+}
+
+.welcome-content,
+.welcome-side {
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-tag {
+    display: inline-block;
+    background: #dc2626;
+    padding: 7px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.welcome-section h1 {
+    font-size: clamp(27px, 4vw, 42px);
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.welcome-section p {
+    color: #dddddd;
+    max-width: 550px;
+    line-height: 1.7;
+}
+
+.welcome-side {
+    text-align: right;
+}
+
+.welcome-side h2 {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.welcome-side span {
+    color: #ff6b6b;
+}
+
+/* SECTION HEADING */
+.dashboard-heading {
+    margin-bottom: 25px;
+}
+
+.dashboard-heading h2 {
+    font-weight: 800;
+    color: #171717;
+    font-size: 27px;
+}
+
+.dashboard-heading p {
+    color: #777777;
+    margin-bottom: 0;
+}
+
+/* DASHBOARD OVERVIEW CARDS */
+.stat-card {
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 17px;
+    padding: 15px;
+    height: 100%;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+/* OVERVIEW CARD IMAGES */
+.stat-thumbnail {
+    display: block;
+    width: 100%;
+    height: 135px;
+    min-height: 135px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    background: #e5e5e5;
+}
+
+/* OVERVIEW ICON */
+.stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f0;
+    color: #dc2626;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.stat-card h3 {
+    font-size: 28px;
+    font-weight: 800;
+    color: #171717;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+/* QUICK ACCESS CARDS */
+.feature-card {
+    background: white;
+    border: 1px solid #eeeeee;
+    border-radius: 18px;
+    padding: 18px;
+    height: 100%;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    border-color: #f1b5b5;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+/* QUICK ACCESS THUMBNAIL IMAGES */
+.cph-thumbnail {
+    display: block;
+    width: 100%;
+    height: 190px;
+    min-height: 190px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 13px;
+    margin-bottom: 20px;
+    background: #e5e5e5;
+    flex-shrink: 0;
+}
+
+/* IMAGE FALLBACK */
+.image-fallback {
+    width: 100%;
+    height: 190px;
+    border-radius: 13px;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #222222, #a80000);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    flex-shrink: 0;
+}
+
+.feature-card h5 {
+    font-weight: 800;
+    color: #222222;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: #777777;
+    font-size: 14px;
+    line-height: 1.7;
+    flex-grow: 1;
+}
+
+.feature-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #dc2626;
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.feature-btn:hover {
+    color: #990000;
+}
+
+/* MOTIVATION SECTION */
+.motivation-section {
+    background: linear-gradient(110deg, #171717, #333333);
+    color: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-top: 40px;
+}
+
+.motivation-section h4 {
+    font-weight: 800;
+}
+
+.motivation-section p {
+    color: #cccccc;
+    margin-bottom: 0;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 767px) {
+
+    .dashboard-wrapper {
+        padding-top: 20px;
+    }
+
+    .welcome-section {
+        padding: 28px 22px;
+        border-radius: 17px;
+    }
+
+    .welcome-side {
+        text-align: left;
+        margin-top: 25px;
+    }
+
+    .welcome-side h2 {
+        font-size: 22px;
+    }
+
+    .dashboard-heading h2 {
+        font-size: 23px;
+    }
+
+    .feature-card {
+        padding: 15px;
+    }
+
+    .cph-thumbnail,
+    .image-fallback {
+        height: 160px;
+        min-height: 160px;
+    }
+
+    .stat-card {
+        padding: 10px;
+    }
+
+    .stat-thumbnail {
+        height: 100px;
+        min-height: 100px;
+    }
+
+    .stat-card h3 {
+        font-size: 23px;
+    }
+
+}
+
+</style>
+
+
+<div class="dashboard-wrapper">
+
+    <div class="container">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-8 welcome-content">
+
+                    <span class="welcome-tag">
+                        MEMBER DASHBOARD
+                    </span>
+
+                    <h1>
+                        Welcome Back, {{ request.user.username }}!
+                    </h1>
+
+                    <p>
+                        Your fitness journey continues here.
+                        Manage your gym activities, explore classes
+                        and work towards becoming stronger every day.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-4 welcome-side">
+
+                    <h2>
+                        CROSS<span>FIT</span>
+                        <br>
+                        PARK HILL
+                    </h2>
+
+                    <p>
+                        BUILD YOUR STRENGTH. OWN YOUR JOURNEY.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD OVERVIEW -->
+        <section class="dashboard-heading">
+
+            <h2>Dashboard Overview</h2>
+
+            <p>
+                Everything you need to manage your fitness journey.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTIC CARDS -->
+        <div class="row g-4 mb-5">
+
+            <!-- MEMBERSHIP -->
+            <div class="col-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=85"
+                        class="stat-thumbnail"
+                        alt="Modern gym membership and fitness equipment"
+                    >
+
+                    <div class="stat-icon">
+                        <i class="bi bi-person-vcard"></i>
+                    </div>
+
+                    <h3>{{ active_memberships }}</h3>
+
+                    <p>Active Memberships</p>
+
+                    {% if current_membership %}
+
+                        <small class="text-success fw-bold">
+                            {{ current_membership.plan.name }} Plan
+                        </small>
+
+                    {% else %}
+
+                        <small class="text-danger fw-bold">
+                            No Active Plan
+                        </small>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- CLASSES -->
+            <div class="col-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=85"
+                        class="stat-thumbnail"
+                        alt="Group fitness and gym exercise class"
+                    >
+
+                    <div class="stat-icon">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+
+                    <h3>{{ total_classes }}</h3>
+
+                    <p>Available Gym Classes</p>
+
+                    <small class="text-success fw-bold">
+                        Active Classes
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOOKINGS -->
+            <div class="col-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=85"
+                        class="stat-thumbnail"
+                        alt="Personal fitness training session"
+                    >
+
+                    <div class="stat-icon">
+                        <i class="bi bi-bookmark-check"></i>
+                    </div>
+
+                    <h3>{{ total_bookings }}</h3>
+
+                    <p>My Bookings</p>
+
+                    <small class="text-primary fw-bold">
+                        Total Reservations
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- ATTENDANCE -->
+            <div class="col-6 col-lg-3">
+
+                <div class="stat-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1534258936925-c58bed479fcb?auto=format&fit=crop&w=900&q=85"
+                        class="stat-thumbnail"
+                        alt="Gym workout and fitness activity"
+                    >
+
+                    <div class="stat-icon">
+                        <i class="bi bi-activity"></i>
+                    </div>
+
+                    <h3>{{ total_attendance }}</h3>
+
+                    <p>Completed Attendance</p>
+
+                    <small class="text-success fw-bold">
+                        Present Sessions
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK ACCESS HEADING -->
+        <section class="dashboard-heading">
+
+            <h2>Quick Access</h2>
+
+            <p>
+                Select a section to manage your gym activities.
+            </p>
+
+        </section>
+
+
+        <!-- QUICK ACCESS CARDS -->
+        <div class="row g-4">
+
+            <!-- MEMBERSHIP -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <img
+                        src="{% static 'images/dashboard/membership.jpg' %}"
+                        class="cph-thumbnail"
+                        alt="Gym membership"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+
+                    <div class="image-fallback" style="display:none;">
+                        <i class="bi bi-person-vcard"></i>
+                    </div>
+
+                    <h5>My Membership</h5>
+
+                    <p>
+                        View your membership details, subscription
+                        information and gym plan.
+                    </p>
+
+                    <a href="{% url 'my_membership' %}" class="feature-btn">
+                        View Membership →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- CLASSES -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <img
+                        src="{% static 'images/dashboard/classes.jpg' %}"
+                        class="cph-thumbnail"
+                        alt="Gym classes"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+
+                    <div class="image-fallback" style="display:none;">
+                        <i class="bi bi-calendar-check"></i>
+                    </div>
+
+                    <h5>Explore Classes</h5>
+
+                    <p>
+                        Discover available gym classes, training
+                        sessions and fitness activities.
+                    </p>
+
+                    <a href="{% url 'explore_classes' %}" class="feature-btn">
+                        Explore Classes →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESERVATIONS -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <img
+                        src="{% static 'images/dashboard/bookings.jpg' %}"
+                        class="cph-thumbnail"
+                        alt="Fitness training"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+
+                    <div class="image-fallback" style="display:none;">
+                        <i class="bi bi-bookmark-check"></i>
+                    </div>
+
+                    <h5>My Reservations</h5>
+
+                    <p>
+                        Check your upcoming bookings and
+                        manage your class reservations.
+                    </p>
+
+                    <a href="{% url 'my_reservations' %}" class="feature-btn">
+                        View Bookings →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ATTENDANCE -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <img
+                        src="{% static 'images/dashboard/attendance.jpg' %}"
+                        class="cph-thumbnail"
+                        alt="Gym attendance"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+
+                    <div class="image-fallback" style="display:none;">
+                        <i class="bi bi-activity"></i>
+                    </div>
+
+                    <h5>My Attendance</h5>
+
+                    <p>
+                        Monitor your gym visits and
+                        view your attendance history.
+                    </p>
+
+                    <a href="{% url 'my_attendance' %}" class="feature-btn">
+                        View Attendance →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- TRAINERS -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <img
+                        src="{% static 'images/dashboard/trainers.jpg' %}"
+                        class="cph-thumbnail"
+                        alt="Professional fitness trainer"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+
+                    <div class="image-fallback" style="display:none;">
+                        <i class="bi bi-person-workspace"></i>
+                    </div>
+
+                    <h5>Find Trainers</h5>
+
+                    <p>
+                        Meet professional fitness trainers
+                        and explore personal training options.
+                    </p>
+
+                    <a href="{% url 'find_trainers' %}" class="feature-btn">
+                        View Trainers →
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE -->
+            <div class="col-md-6 col-lg-4">
+
+                <div class="feature-card">
+
+                    <img
+                        src="{% static 'images/dashboard/profile.jpg' %}"
+                        class="cph-thumbnail"
+                        alt="Fitness lifestyle"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+
+                    <div class="image-fallback" style="display:none;">
+                        <i class="bi bi-person-circle"></i>
+                    </div>
+
+                    <h5>My Profile</h5>
+
+                    <p>
+                        View and manage your personal
+                        account information.
+                    </p>
+
+                    <a href="{% url 'my_profile' %}" class="feature-btn">
+                        My Profile →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- MOTIVATION SECTION -->
+        <section class="motivation-section">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <h4>YOUR ONLY LIMIT IS YOU!</h4>
+
+                    <p>
+                        Stay focused, train hard and make every workout count.
+                    </p>
+
+                </div>
+
+                <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+                    <span class="fw-bold text-danger">
+                        CROSSFIT PARK HILL
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

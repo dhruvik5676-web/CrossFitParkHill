@@ -1,0 +1,42 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>BUILD YOUR STRENGTH</h1>
+
+        <h2>TRANSFORM YOUR LIFE</h2>
+
+        <p>
+            Train harder. Become stronger. Achieve your fitness goals
+            with CrossFit Park Hill.
+        </p>
+
+        <a href="{% url 'register' %}" class="btn btn-danger btn-lg">
+            JOIN OUR GYM
+        </a>
+
+    </div>
+
+</section>
+
+<section class="container py-5 text-center">
+
+    <h2 class="fw-bold">
+        Welcome to CrossFit Park Hill
+    </h2>
+
+    <p class="text-secondary">
+        Your fitness journey starts here. Explore memberships,
+        training sessions and gym classes.
+    </p>
+
+</section>
+
+{% endblock %}

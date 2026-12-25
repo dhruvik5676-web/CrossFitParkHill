@@ -1,0 +1,108 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Login | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+
+<section class="register-section">
+
+    <div class="register-container">
+
+        <div class="register-card">
+
+            <div class="register-header">
+
+                <div class="register-logo">CPH</div>
+
+                <h2>WELCOME BACK</h2>
+
+                <p>Login to your CrossFit Park Hill account</p>
+
+            </div>
+
+            <div class="register-body">
+
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                        Invalid username or password. Please try again.
+                    </div>
+                {% endif %}
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="register-field">
+
+                        <label for="id_username">Username</label>
+
+                        <input type="text"
+                               name="username"
+                               id="id_username"
+                               placeholder="Enter your username"
+                               autocomplete="username"
+                               required>
+
+                    </div>
+
+                    <div class="register-field">
+
+                        <label for="id_password">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input type="password"
+                                   name="password"
+                                   id="id_password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password"
+                                   required>
+
+                            <button type="button"
+                                    class="password-toggle"
+                                    onclick="toggleLoginPassword()">
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="register-button">
+                        LOGIN TO ACCOUNT
+                    </button>
+
+                </form>
+
+                <div class="register-login">
+                    Don't have an account?
+                    <a href="{% url 'register' %}">Create Account</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function toggleLoginPassword() {
+    const field = document.getElementById("id_password");
+    const button = document.querySelector(".password-toggle");
+
+    if (field.type === "password") {
+        field.type = "text";
+        button.textContent = "Hide";
+    } else {
+        field.type = "password";
+        button.textContent = "Show";
+    }
+}
+</script>
+{% endblock %}

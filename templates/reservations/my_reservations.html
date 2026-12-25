@@ -1,0 +1,128 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Reservations | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="fw-bold mb-2">My Reservations</h2>
+
+    <p class="text-muted mb-4">
+        Track your class booking requests and approval status.
+    </p>
+
+    <div class="row g-4">
+
+        {% for reservation in reservations %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold">
+                        {{ reservation.gym_class.name }}
+                    </h5>
+
+                    <hr>
+
+                    <p class="mb-2">
+                        <strong>Trainer:</strong>
+                        {% if reservation.gym_class.trainer %}
+                            {{ reservation.gym_class.trainer.name }}
+                        {% else %}
+                            {{ reservation.gym_class.trainer_name|default:"Not assigned" }}
+                        {% endif %}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Level:</strong>
+                        {{ reservation.gym_class.level }}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Class Schedule:</strong>
+                        {{ reservation.gym_class.schedule|date:"d M Y, h:i A" }}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Booking Date:</strong>
+                        {{ reservation.booking_date|date:"d M Y, h:i A" }}
+                    </p>
+
+                    <hr>
+
+                    <p class="mb-2">
+                        <strong>Booking Status:</strong>
+                    </p>
+
+                    {% if reservation.status == 'Pending' %}
+
+                        <span class="badge bg-warning text-dark">
+                            Pending Approval
+                        </span>
+
+                        <p class="text-muted small mt-2">
+                            Your request is waiting for admin approval.
+                        </p>
+
+                    {% elif reservation.status == 'Booked' %}
+
+                        <span class="badge bg-success">
+                            Booked
+                        </span>
+
+                        <p class="text-muted small mt-2">
+                            Your class booking has been approved!
+                        </p>
+
+                    {% elif reservation.status == 'Cancelled' %}
+
+                        <span class="badge bg-danger">
+                            Cancelled
+                        </span>
+
+                        <p class="text-muted small mt-2">
+                            Your reservation has been cancelled.
+                        </p>
+
+                    {% elif reservation.status == 'Completed' %}
+
+                        <span class="badge bg-primary">
+                            Completed
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="alert alert-info">
+                You have not made any reservations yet.
+                Explore Gym Classes to request a booking.
+            </div>
+
+            <a href="{% url 'explore_classes' %}"
+               class="btn btn-danger">
+                Explore Classes
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

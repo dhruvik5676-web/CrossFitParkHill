@@ -1,0 +1,67 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="fw-bold mb-2">My Profile</h2>
+    <p class="text-muted mb-4">View your account information.</p>
+
+    <div class="card border-0 shadow-sm" style="max-width: 650px;">
+
+        <div class="card-body p-4">
+
+            <div class="text-center mb-4">
+
+                <div class="rounded-circle bg-dark text-white d-flex align-items-center justify-content-center mx-auto"
+                     style="width: 85px; height: 85px; font-size: 32px;">
+
+                    {{ profile.username|first|upper }}
+
+                </div>
+
+                <h4 class="fw-bold mt-3">
+                    {{ profile.username }}
+                </h4>
+
+                <p class="text-muted">Gym Member</p>
+
+            </div>
+
+            <hr>
+
+            <p>
+                <strong>Username:</strong>
+                {{ profile.username }}
+            </p>
+
+            <p>
+                <strong>First Name:</strong>
+                {{ profile.first_name|default:"Not provided" }}
+            </p>
+
+            <p>
+                <strong>Last Name:</strong>
+                {{ profile.last_name|default:"Not provided" }}
+            </p>
+
+            <p>
+                <strong>Email:</strong>
+                {{ profile.email|default:"Not provided" }}
+            </p>
+
+            <p class="mb-0">
+                <strong>Account Joined:</strong>
+                {{ profile.date_joined|date:"d M Y" }}
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

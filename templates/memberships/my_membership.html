@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}My Membership | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+
+<section class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">My Membership</h1>
+        <p class="text-muted">
+            View your gym membership details.
+        </p>
+    </div>
+
+    {% if memberships %}
+
+        <div class="row g-4">
+
+            {% for membership in memberships %}
+
+                <div class="col-lg-6 mx-auto">
+
+                    <div class="card shadow border-0">
+
+                        <div class="card-body p-4">
+
+                            <h3 class="text-danger fw-bold">
+                                {{ membership.plan.name }} Plan
+                            </h3>
+
+                            <h2 class="fw-bold">
+                                ₹{{ membership.plan.price }}
+                            </h2>
+
+                            <hr>
+
+                            <p>
+                                <strong>Start Date:</strong>
+                                {{ membership.start_date }}
+                            </p>
+
+                            <p>
+                                <strong>Expiry Date:</strong>
+                                {{ membership.end_date }}
+                            </p>
+
+                            <p>
+                                <strong>Duration:</strong>
+                                {{ membership.plan.duration_days }} Days
+                            </p>
+
+                            <p>
+                                <strong>Status:</strong>
+
+                                {% if membership.status == 'Active' %}
+                                    <span class="badge bg-success">
+                                        Active
+                                    </span>
+                                {% elif membership.status == 'Expired' %}
+                                    <span class="badge bg-secondary">
+                                        Expired
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-danger">
+                                        Cancelled
+                                    </span>
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="text-center py-5">
+
+            <h4>You don't have any membership yet.</h4>
+
+            <p class="text-muted">
+                Choose a membership plan to get started.
+            </p>
+
+            <a href="{% url 'membership_list' %}"
+               class="btn btn-danger">
+                Explore Membership Plans
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Attendance | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="fw-bold mb-2">My Attendance</h2>
+    <p class="text-muted mb-4">Track your gym attendance records.</p>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            {% for record in attendance_records %}
+
+            <div class="border-bottom py-3">
+
+                <h5 class="fw-bold">
+                    {{ record.attendance_date|date:"d M Y" }}
+                </h5>
+
+                <p class="mb-1">
+                    <strong>Check In:</strong>
+                    {{ record.check_in|default:"Not recorded" }}
+                </p>
+
+                <p class="mb-1">
+                    <strong>Check Out:</strong>
+                    {{ record.check_out|default:"Not recorded" }}
+                </p>
+
+                <p class="mb-0">
+                    <strong>Status:</strong>
+                    {{ record.status }}
+                </p>
+
+            </div>
+
+            {% empty %}
+
+            <div class="alert alert-info mb-0">
+                No attendance records found.
+            </div>
+
+            {% endfor %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
