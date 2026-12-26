@@ -8,15 +8,24 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 
-# Base directory
+# =====================================================
+# BASE DIRECTORY
+# =====================================================
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Load environment variables from .env
+# =====================================================
+# ENVIRONMENT VARIABLES
+# =====================================================
+
 load_dotenv(BASE_DIR / ".env")
 
 
-# Security
+# =====================================================
+# SECURITY SETTINGS
+# =====================================================
+
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 
 if not SECRET_KEY:
@@ -25,11 +34,17 @@ if not SECRET_KEY:
     )
 
 
-# Debug configuration
+# =====================================================
+# DEBUG CONFIGURATION
+# =====================================================
+
 DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
 
 
-# Allowed hosts
+# =====================================================
+# ALLOWED HOSTS
+# =====================================================
+
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.getenv(
@@ -40,7 +55,10 @@ ALLOWED_HOSTS = [
 ]
 
 
-# Installed applications
+# =====================================================
+# INSTALLED APPLICATIONS
+# =====================================================
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -63,7 +81,10 @@ INSTALLED_APPS = [
 ]
 
 
-# Middleware
+# =====================================================
+# MIDDLEWARE
+# =====================================================
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -75,11 +96,17 @@ MIDDLEWARE = [
 ]
 
 
-# Main URL configuration
+# =====================================================
+# URL CONFIGURATION
+# =====================================================
+
 ROOT_URLCONF = 'config.urls'
 
 
-# Templates configuration
+# =====================================================
+# TEMPLATE CONFIGURATION
+# =====================================================
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -99,12 +126,18 @@ TEMPLATES = [
 ]
 
 
-# WSGI and ASGI
+# =====================================================
+# WSGI AND ASGI
+# =====================================================
+
 WSGI_APPLICATION = 'config.wsgi.application'
 ASGI_APPLICATION = 'config.asgi.application'
 
 
-# Database configuration
+# =====================================================
+# DATABASE CONFIGURATION
+# =====================================================
+
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if DATABASE_URL:
@@ -117,6 +150,7 @@ if DATABASE_URL:
             conn_health_checks=True,
         )
     }
+
 else:
     DATABASES = {
         'default': {
@@ -126,7 +160,10 @@ else:
     }
 
 
-# Password validation
+# =====================================================
+# PASSWORD VALIDATION
+# =====================================================
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -143,14 +180,23 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Language and timezone
+# =====================================================
+# LANGUAGE AND TIMEZONE
+# =====================================================
+
 LANGUAGE_CODE = 'en-us'
+
 TIME_ZONE = 'Asia/Kolkata'
+
 USE_I18N = True
+
 USE_TZ = True
 
 
-# Static files configuration
+# =====================================================
+# STATIC FILES
+# =====================================================
+
 STATIC_URL = 'static/'
 
 STATICFILES_DIRS = [
@@ -160,41 +206,73 @@ STATICFILES_DIRS = [
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 
-# Media files configuration
+# =====================================================
+# MEDIA FILES
+# =====================================================
+
 MEDIA_URL = 'media/'
+
 MEDIA_ROOT = BASE_DIR / 'media'
 
 
-# Production security settings
-if not DEBUG:
-    SECURE_SSL_REDIRECT = True
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
-    SECURE_CONTENT_TYPE_NOSNIFF = True
-    SECURE_REFERRER_POLICY = 'same-origin'
-    X_FRAME_OPTIONS = 'DENY'
-    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+# =====================================================
+# CSRF TRUSTED ORIGINS
+# =====================================================
 
-
-# CSRF trusted origins
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.getenv(
-        "DJANGO_CSRF_TRUSTED_ORIGINS", ""
+        "DJANGO_CSRF_TRUSTED_ORIGINS",
+        ""
     ).split(",")
     if origin.strip()
 ]
 
 
-# Email configuration
+# =====================================================
+# PRODUCTION SECURITY SETTINGS
+# =====================================================
+
+if not DEBUG:
+
+    # Force HTTPS
+    SECURE_SSL_REDIRECT = True
+
+    # Secure cookies
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
+    # Browser security
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = 'same-origin'
+    X_FRAME_OPTIONS = 'DENY'
+
+    # Reverse proxy HTTPS configuration
+    SECURE_PROXY_SSL_HEADER = (
+        'HTTP_X_FORWARDED_PROTO',
+        'https'
+    )
+
+    # HSTS will be configured after production
+    # HTTPS and domain setup are verified.
+
+
+# =====================================================
+# EMAIL CONFIGURATION
+# =====================================================
+
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 
-# Django REST Framework
+# =====================================================
+# DJANGO REST FRAMEWORK
+# =====================================================
+
 REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',
     ],
+
     'DEFAULT_AUTHENTICATION_CLASSES': [
         'rest_framework.authentication.SessionAuthentication',
         'rest_framework.authentication.BasicAuthentication',
@@ -202,15 +280,26 @@ REST_FRAMEWORK = {
 }
 
 
-# Authentication redirects
+# =====================================================
+# AUTHENTICATION REDIRECTS
+# =====================================================
+
 LOGIN_URL = 'login'
+
 LOGIN_REDIRECT_URL = 'dashboard'
+
 LOGOUT_REDIRECT_URL = 'home'
 
 
-# Default primary key
+# =====================================================
+# DEFAULT PRIMARY KEY
+# =====================================================
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-# Independent admin and member browser sessions
+# =====================================================
+# INDEPENDENT MEMBER AND ADMIN SESSIONS
+# =====================================================
+
 SESSION_COOKIE_DOMAIN = None
