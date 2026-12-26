@@ -1,0 +1,83 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | CrossFit Park Hill{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">
+            CONTACT <span class="text-danger">US</span>
+        </h1>
+        <p class="text-muted">
+            Have questions? Send us a message. We would love to hear from you!
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="card shadow border-0 p-4">
+
+                <h4 class="fw-bold mb-4">Send Us a Message</h4>
+
+                <form method="POST" action="{% url 'contact' %}">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Your Name</label>
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               placeholder="Enter your full name"
+                               maxlength="100"
+                               value="{{ request.POST.name|default:'' }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email Address</label>
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               placeholder="Enter your email"
+                               value="{{ request.POST.email|default:'' }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Subject</label>
+                        <input type="text"
+                               name="subject"
+                               class="form-control"
+                               placeholder="Enter subject"
+                               maxlength="200"
+                               value="{{ request.POST.subject|default:'' }}"
+                               required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Your Message</label>
+                        <textarea name="message"
+                                  class="form-control"
+                                  rows="5"
+                                  placeholder="Write your message here..."
+                                  required>{{ request.POST.message|default:'' }}</textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-100">
+                        SEND MESSAGE
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
